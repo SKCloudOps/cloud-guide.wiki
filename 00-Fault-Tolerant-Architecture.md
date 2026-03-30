@@ -24,6 +24,7 @@ For a system that cannot tolerate a full regional AWS outage (e.g., us-east-1 go
 * Route 53 Failover: In a true regional disaster, Route 53 detects the outage and updates DNS to point to the secondary region's infrastructure, turning a catastrophic failure into a minor latency bump.
 This architecture simplifies operations by relying on managed AWS services to handle the heavy lifting of redundancy, while adhering to the first principle of distributed systems: components will fail, but the system must survive.
 Would you like to drill down into the cost-efficiency trade-offs of running this as an Active-Active Multi-Region setup versus an Active-Passive Pilot Light approach?
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/19ae7e15-6d38-4f38-9042-9caf8e49a591" />
 
 To build a system that is truly fault-tolerant and highly available, we have to start from first principles: everything fails all the time. The goal isn't to prevent failure, but to design a system where individual component failures are invisible to the end user.
 A solution that merely "works" strings together an ALB, some EC2 instances, and an RDS database in a single region. An elegant, craftsman-level architecture removes state from the compute layer, heavily utilizes decoupling, and pushes traffic routing to the global edge.
